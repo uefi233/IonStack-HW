@@ -1,4 +1,4 @@
-#include "common.h"
+﻿#include "common.h"
 
 /*
  * WLZ-AN00 KASLR leak
@@ -15,13 +15,13 @@ struct slide_sym {
   uint32_t size;     /* symbol size, validates the table at runtime */
 };
 
-/* LIO-AL00（vmlinux_A.elf 实测，较 WLZ 有系统性 -0x30 漂移）：
- *   worker_thread   0x1028e0, next worker_enter_idle 0x103240 → size 0x960
- *   rcu_gp_kthread  0x1e2944, next dump_blkd_tasks 0x1e43ec → size 0x1aa8
- * size 与 WLZ 一致，仅 link_off 漂移。 */
+/* LIO-AL00锛坴mlinux_A.elf 瀹炴祴锛岃緝 WLZ 鏈夌郴缁熸€?-0x30 婕傜Щ锛夛細
+ *   worker_thread   0x1028e0, next worker_enter_idle 0x103240 鈫?size 0x960
+ *   rcu_gp_kthread  0x1e2944, next dump_blkd_tasks 0x1e43ec 鈫?size 0x1aa8
+ * size 涓?WLZ 涓€鑷达紝浠?link_off 婕傜Щ銆?*/
 static const struct slide_sym slide_syms[] = {
-    {"worker_thread", 0x001028e0ULL, 0x960},
-    {"rcu_gp_kthread", 0x001e2944ULL, 0x1aa8},
+    {"worker_thread", 0x00102bc0ULL, 0x960},
+    {"rcu_gp_kthread", 0x001e2ba4ULL, 0x1aa8},
 };
 #define SLIDE_NSYMS (sizeof(slide_syms) / sizeof(slide_syms[0]))
 
@@ -112,7 +112,7 @@ static void slide_parse_line(const char *line, struct slide_site *sites, int max
       return;
     }
     if ((uint32_t)size != slide_syms[i].size) {
-      pr_warning("slide: %s size %#lx != image %#x — table mismatch\n",
+      pr_warning("slide: %s size %#lx != image %#x 鈥?table mismatch\n",
                  slide_syms[i].name, size, slide_syms[i].size);
       return;
     }
