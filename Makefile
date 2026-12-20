@@ -1,4 +1,4 @@
-API ?= 35
+﻿API ?= 35
 PROJECT ?= WLZ-AN00
 PROJECT_SUFFIX := $(if $(USE_BUILDROOT),-qemu,)
 OUTDIR ?= build/$(PROJECT)$(PROJECT_SUFFIX)/bin
@@ -18,7 +18,7 @@ endef
 PRELOAD := $(OUTDIR)/cve-2026-43499
 HU_BIN := $(OUTDIR)/hu
 
-# ── Embedded 64-bit (arm64-v8a) exploit stage ────────────────────────
+# 鈹€鈹€ Embedded 64-bit (arm64-v8a) exploit stage 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 # exp64 is used when __arm64_compat_sys_setsockopt is an ENOSYS stub
 # kernels.  Stack-stamp uses the native 64-bit setsockopt path instead.
 EXP_OUT := $(OUTDIR)/cve-exp64
@@ -128,9 +128,9 @@ NDK_CC64 := $(NDK_TOOLCHAIN)/bin/aarch64-linux-android$(API64)-clang$(NDK_EXE)
 HOST_CC64 ?= aarch64-linux-android$(API64)-clang
 
 # Some bionic loaders (Kirin 990 / HarmonyOS 4 Android-12 compat layer)
-# SIGSEGV before main() on -static-pie executables — plain -static works.
+# SIGSEGV before main() on -static-pie executables 鈥?plain -static works.
 # Standard Android targets keep static-pie. Override: EXP_NOSTATICPIE=0/1.
-EXP_NOSTATICPIE ?= $(if $(filter WLZ-AN00 NOH-AN00 LIO-AL00 EBG-AN00 OXF-AN10,$(PROJECT)),1,)
+EXP_NOSTATICPIE ?= $(if $(filter WLZ-AN00 NOH-AN00 LIO-AL00 EBG-AN00 EBG-AN10 OXF-AN10,$(PROJECT)),1,)
 ifeq ($(EXP_NOSTATICPIE),1)
   EXP_PIE_CFLAG := -fno-pie
   EXP_PIE_LFLAG := -static
@@ -157,7 +157,7 @@ else
   $(error no 64-bit ARM toolchain: install aarch64-linux-android-gcc or an NDK)
 endif
 
-# ── Build flags ────────────────────────────────────────────────────
+# 鈹€鈹€ Build flags 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 COMMON_CFLAGS := -O2 -g0 -Wall -Wextra -Isrc
 PIE_CFLAGS := -fPIE -pie $(COMMON_CFLAGS)
 SO_CFLAGS := -fPIC $(COMMON_CFLAGS)
@@ -188,7 +188,7 @@ $(EMBED_STAMP): FORCE | $(EMBEDDIR)
 
 # Makefile is a prerequisite on purpose: the static-pie/-static choice lives
 # here (EXP_NOSTATICPIE) and a flag change must rebuild the blob.  A stale
-# embed cost days of debugging before (MEMORY.md §4.7) and the Kirin 990
+# embed cost days of debugging before (MEMORY.md 搂4.7) and the Kirin 990
 # loader SIGSEGVs before main() on -static-pie.
 $(EMBED_EXP): $(EXP_SRCS) $(TARGET_DIR)/common.h $(TARGET_HEADER) src/offset.h \
     src/common.h src/kernelsnitch/utils.h Makefile $(EMBED_STAMP) | $(EMBEDDIR)

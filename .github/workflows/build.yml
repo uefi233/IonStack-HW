@@ -1,0 +1,30 @@
+﻿name: build-ebg-an10
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install NDK 27.3
+        run: |
+          SDK=/usr/local/lib/android/sdk
+          yes | $SDK/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
+          $SDK/cmdline-tools/latest/bin/sdkmanager "ndk;27.3.13750724" > /dev/null 2>&1
+          ls $SDK/ndk
+      - name: Build EBG-AN10
+        env:
+          NDK_ROOT: /usr/local/lib/android/sdk/ndk/27.3.13750724
+        run: |
+          make PROJECT=EBG-AN10 all 2>&1 | tail -100
+      - name: Collect artifacts
+        run: |
+          mkdir -p out
+          cp -a build/EBG-AN10/bin/* out/ 2>/dev/null || true
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ebg-an10-bin
+          path: out
